@@ -70,7 +70,7 @@ def _canonicalize(value: Any) -> str:
         for key in sorted(value.keys(), key=_utf16_sort_key):
             fields.append(f"{_encode_string(key)}:{_canonicalize(value[key])}")
         return "{" + ",".join(fields) + "}"
-    if isinstance(value, Sequence) and not isinstance(value, (bytes, bytearray, str)):
+    if isinstance(value, Sequence) and not isinstance(value, bytes | bytearray | str):
         return "[" + ",".join(_canonicalize(item) for item in value) + "]"
     raise CanonicalizationError(f"unsupported canonical JSON type: {type(value).__name__}")
 
