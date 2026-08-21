@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "description": "Provider-scoped asset identity without raw cloud credentials or secrets.",
+      "properties": {
+        "account_or_subscription_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Account Or Subscription Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "asset_type": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Asset Type",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "tenant_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "tenant_id",
+        "account_or_subscription_id",
+        "asset_type",
+        "asset_id"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "CompensatingControl": {
+      "additionalProperties": false,
+      "properties": {
+        "control_reference": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Control Reference",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{1,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "control_reference",
+        "rationale",
+        "evidence_ids"
+      ],
+      "title": "CompensatingControl",
+      "type": "object"
+    },
+    "ExceptionStatus": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "expired",
+        "revoked"
+      ],
+      "title": "ExceptionStatus",
+      "type": "string"
+    },
+    "Provider": {
+      "enum": [
+        "aws",
+        "azure",
+        "generic"
+      ],
+      "title": "Provider",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Time-bounded, auditable exception record; approval workflow lives in ccm-casework.",
+  "properties": {
+    "approved_at": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved At"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By"
+    },
+    "compensating_controls": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CompensatingControl"
+      },
+      "title": "Compensating Controls",
+      "type": "array"
+    },
+    "control_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Control Id",
+      "type": "string"
+    },
+    "effective_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Effective At",
+      "type": "string"
+    },
+    "exception_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Exception Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "justification": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Justification",
+      "type": "string"
+    },
+    "requested_by": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Requested By",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.core/v1",
+      "default": "ccm.core/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope_assets": {
+      "items": {
+        "$ref": "#/$defs/AssetRef"
+      },
+      "title": "Scope Assets",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/ExceptionStatus"
+    },
+    "tenant_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "exception_id",
+    "tenant_id",
+    "control_id",
+    "status",
+    "scope_assets",
+    "justification",
+    "requested_by",
+    "effective_at",
+    "expires_at"
+  ],
+  "title": "ControlException",
+  "type": "object"
+}

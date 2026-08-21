@@ -1,0 +1,32 @@
+{
+  "affected_assets": [
+    {
+      "account_or_subscription_id": "111122223333",
+      "asset_id": "alice-example",
+      "asset_type": "iam_identity",
+      "display_name": null,
+      "provider": "aws",
+      "region": "us-east-1",
+      "tenant_id": "tenant_demo"
+    }
+  ],
+  "assessed_at": "2026-08-21T17:42:00Z",
+  "assessment_id": "assessment_mfa_001",
+  "control_id": "iam_mfa_required",
+  "control_version": "1.0.0",
+  "coverage_percent": 86,
+  "evidence_hashes": [
+    "sha256:6087b133f66b7f39bb7527649975fda61209897c9e76e38d9645cdb3e13babc2"
+  ],
+  "evidence_ids": [
+    "evidence_iam_mfa_001"
+  ],
+  "explanation_code": "mfa_missing",
+  "owner_team": "cloud_security",
+  "remediation_sla_days": 14,
+  "risk": "high",
+  "schema_version": "ccm.core/v1",
+  "status": "partial",
+  "summary": "One privileged identity lacks MFA in the assessed scope.",
+  "tenant_id": "tenant_demo"
+}

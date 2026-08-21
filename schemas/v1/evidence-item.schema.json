@@ -1,0 +1,290 @@
+{
+  "$defs": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "description": "Provider-scoped asset identity without raw cloud credentials or secrets.",
+      "properties": {
+        "account_or_subscription_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Account Or Subscription Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "asset_type": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Asset Type",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "tenant_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "tenant_id",
+        "account_or_subscription_id",
+        "asset_type",
+        "asset_id"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "CollectorProvenance": {
+      "additionalProperties": false,
+      "description": "The collection context that gives an evidence item its operational meaning.",
+      "properties": {
+        "collector_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Collector Id",
+          "type": "string"
+        },
+        "collector_version": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Collector Version",
+          "type": "string"
+        },
+        "query_hash": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query Hash"
+        },
+        "scope": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Scope",
+          "type": "object"
+        },
+        "source_api_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Api Version"
+        },
+        "source_type": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "collector_id",
+        "collector_version",
+        "source_type"
+      ],
+      "title": "CollectorProvenance",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "configuration",
+        "activity",
+        "inventory",
+        "attestation",
+        "derived"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "Provider": {
+      "enum": [
+        "aws",
+        "azure",
+        "generic"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "Sensitivity": {
+      "enum": [
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "Sensitivity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable evidence metadata with a hash over its canonical projection.",
+  "properties": {
+    "asset": {
+      "$ref": "#/$defs/AssetRef"
+    },
+    "collected_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "content_type": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Content Type",
+      "type": "string"
+    },
+    "evidence_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At"
+    },
+    "kind": {
+      "$ref": "#/$defs/EvidenceKind"
+    },
+    "labels": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,63}$",
+        "type": "string"
+      },
+      "title": "Labels",
+      "type": "array"
+    },
+    "observation_window_end": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observation Window End"
+    },
+    "observation_window_start": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observation Window Start"
+    },
+    "payload_hash": {
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "payload_reference": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Payload Reference",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/CollectorProvenance"
+    },
+    "schema_version": {
+      "const": "ccm.core/v1",
+      "default": "ccm.core/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sensitivity": {
+      "$ref": "#/$defs/Sensitivity"
+    },
+    "tenant_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "tenant_id",
+    "kind",
+    "asset",
+    "provenance",
+    "collected_at",
+    "sensitivity",
+    "content_type",
+    "payload_reference",
+    "payload_hash"
+  ],
+  "title": "EvidenceItem",
+  "type": "object"
+}

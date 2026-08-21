@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "EvidenceKind": {
+      "enum": [
+        "configuration",
+        "activity",
+        "inventory",
+        "attestation",
+        "derived"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "FrameworkMapping": {
+      "additionalProperties": false,
+      "description": "Versioned framework identifier and provenance without copied proprietary text.",
+      "properties": {
+        "effective_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "external_control_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "External Control Id",
+          "type": "string"
+        },
+        "framework_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "framework_version": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Framework Version",
+          "type": "string"
+        },
+        "license_reference": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License Reference"
+        },
+        "mapping_rationale": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Mapping Rationale",
+          "type": "string"
+        },
+        "retired_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retired At"
+        },
+        "reviewed_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Reviewed By",
+          "type": "string"
+        },
+        "source_reference": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework_id",
+        "framework_version",
+        "external_control_id",
+        "mapping_rationale",
+        "source_reference",
+        "reviewed_by",
+        "reviewed_at",
+        "effective_at"
+      ],
+      "title": "FrameworkMapping",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Executable technical-control definition and framework mapping metadata.",
+  "properties": {
+    "control_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Control Id",
+      "type": "string"
+    },
+    "control_version": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Control Version",
+      "type": "string"
+    },
+    "expected_evidence_kinds": {
+      "items": {
+        "$ref": "#/$defs/EvidenceKind"
+      },
+      "title": "Expected Evidence Kinds",
+      "type": "array"
+    },
+    "framework_mappings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FrameworkMapping"
+      },
+      "title": "Framework Mappings",
+      "type": "array"
+    },
+    "intent": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Intent",
+      "type": "string"
+    },
+    "owner_team": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Owner Team",
+      "type": "string"
+    },
+    "rule_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.core/v1",
+      "default": "ccm.core/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "supersedes_control_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Control Version"
+    },
+    "title": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "control_id",
+    "control_version",
+    "title",
+    "intent",
+    "rule_id",
+    "expected_evidence_kinds",
+    "severity",
+    "owner_team"
+  ],
+  "title": "TechnicalControl",
+  "type": "object"
+}

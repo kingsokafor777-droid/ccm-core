@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "control_versions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Control Versions",
+      "type": "array"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Created By",
+      "type": "string"
+    },
+    "evidence_hashes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Hashes",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,63}$",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "manifest_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manifest Hash"
+    },
+    "package_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Package Id",
+      "type": "string"
+    },
+    "redaction_policy_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Redaction Policy Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.core/v1",
+      "default": "ccm.core/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selection_query_hash": {
+      "title": "Selection Query Hash",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "package_id",
+    "tenant_id",
+    "created_at",
+    "created_by",
+    "selection_query_hash",
+    "evidence_ids",
+    "evidence_hashes",
+    "control_versions",
+    "redaction_policy_id"
+  ],
+  "title": "AuditPackage",
+  "type": "object"
+}

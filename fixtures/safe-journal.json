@@ -1,0 +1,30 @@
+[
+  {
+    "action": "evidence_recorded",
+    "actor_id": "collector_service",
+    "correlation_id": null,
+    "entry_hash": "sha256:c856cd3427d9dad7f1be400c88ad615b53f49f92d113ba83bd6d36380796f49c",
+    "journal_entry_id": "journal_entry_001",
+    "previous_entry_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "reason": "deterministic_fixture",
+    "recorded_at": "2026-08-21T17:42:00Z",
+    "schema_version": "ccm.core/v1",
+    "sequence": 1,
+    "subject_id": "evidence_iam_mfa_001",
+    "subject_type": "evidence_item"
+  },
+  {
+    "action": "assessment_recorded",
+    "actor_id": "assessor_service",
+    "correlation_id": null,
+    "entry_hash": "sha256:49dcea2e51f3516dfb47e4cc57ed36739e9543f43612891f369fb1f53e8773d9",
+    "journal_entry_id": "journal_entry_002",
+    "previous_entry_hash": "sha256:c856cd3427d9dad7f1be400c88ad615b53f49f92d113ba83bd6d36380796f49c",
+    "reason": "deterministic_fixture",
+    "recorded_at": "2026-08-21T17:43:00Z",
+    "schema_version": "ccm.core/v1",
+    "sequence": 2,
+    "subject_id": "assessment_mfa_001",
+    "subject_type": "assessment"
+  }
+]

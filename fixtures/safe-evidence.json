@@ -1,0 +1,39 @@
+{
+  "asset": {
+    "account_or_subscription_id": "111122223333",
+    "asset_id": "alice-example",
+    "asset_type": "iam_identity",
+    "display_name": null,
+    "provider": "aws",
+    "region": "us-east-1",
+    "tenant_id": "tenant_demo"
+  },
+  "collected_at": "2026-08-21T17:42:00Z",
+  "content_hash": "sha256:6087b133f66b7f39bb7527649975fda61209897c9e76e38d9645cdb3e13babc2",
+  "content_type": "application/json",
+  "evidence_id": "evidence_iam_mfa_001",
+  "expires_at": null,
+  "kind": "configuration",
+  "labels": [
+    "identity",
+    "mfa"
+  ],
+  "observation_window_end": null,
+  "observation_window_start": null,
+  "payload_hash": "sha256:a9a1ec666fc830ef49847f9eca0f18fab05ab89f888a8ac3ce544c0d472df342",
+  "payload_reference": "fixture://aws/iam/alice-example.json",
+  "provenance": {
+    "collector_id": "aws_identity_collector",
+    "collector_version": "0.1.0",
+    "query_hash": "sha256:d56c0effa0d0cdda4a6093f4da98327313fcd7de88fd949161f7b7fa5264e78c",
+    "scope": {
+      "account": "111122223333",
+      "region": "us-east-1"
+    },
+    "source_api_version": "2010-05-08",
+    "source_type": "aws_iam_list_users"
+  },
+  "schema_version": "ccm.core/v1",
+  "sensitivity": "internal",
+  "tenant_id": "tenant_demo"
+}
